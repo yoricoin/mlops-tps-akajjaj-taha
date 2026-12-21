@@ -1,7 +1,7 @@
-# MLOps — Travaux Pratiques & Projets de Synthèse
+# MLOps — Travaux Pratiques & Projets de Synthèse (AKAJJAJ Taha — 5IASDRG4)
 
 **Étudiant :** AKAJJAJ Taha  
-**Filière / Classe :** 5IASDR4 — EMSI (École Marocaine des Sciences de l'Ingénieur)  
+**Filière / Groupe :** 5IASDRG4 — EMSI (École Marocaine des Sciences de l'Ingénieur)  
 **Matière :** MLOps — Déploiement d'Applications Intelligentes  
 
 Ce dépôt regroupe l'ensemble des travaux pratiques (TP 1 à TP 11) et des deux projets de synthèse réalisés dans le cadre du module **MLOps**, couvrant tout le cycle de vie d'un modèle de Machine Learning : de la donnée versionnée jusqu'au déploiement sécurisé en conteneur, l'explicabilité et les applications Web & Mobile.
