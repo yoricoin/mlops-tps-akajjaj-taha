@@ -1,0 +1,87 @@
+schema: '2.0'
+stages:
+  valider:
+    cmd: python src/valider.py data/brut/ref-des-medicaments-cnops-2014.xlsx
+    deps:
+    - path: data/brut/ref-des-medicaments-cnops-2014.xlsx
+      hash: md5
+      md5: b061049e15097f513ae34026de907cce
+      size: 480176
+    - path: src/valider.py
+      hash: md5
+      md5: 90978b29ca95250d9c0d53406256b618
+      size: 1815
+    outs:
+    - path: reports/validation.json
+      hash: md5
+      md5: a8c765bdcf1747c236281d55eb1f098c
+      size: 354
+  preparer:
+    cmd: python src/preparer.py data/brut/ref-des-medicaments-cnops-2014.xlsx
+    deps:
+    - path: data/brut/ref-des-medicaments-cnops-2014.xlsx
+      hash: md5
+      md5: b061049e15097f513ae34026de907cce
+      size: 480176
+    - path: src/preparer.py
+      hash: md5
+      md5: a8cb742fe95d0d413e48997282968541
+      size: 4070
+    params:
+      params.yaml:
+        preparation.random_state: 23
+        preparation.test_size: 0.25
+    outs:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: c829275dd7b4b961da1867ff57c2ee96
+      size: 55575
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: 5cac59c326beb2e82558db18d47b9a70
+      size: 166841
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: 5cac59c326beb2e82558db18d47b9a70
+      size: 166841
+    - path: src/entrainer.py
+      hash: md5
+      md5: 95080a2a86d5769a111b59cf68ffea7b
+      size: 1091
+    params:
+      params.yaml:
+        modele.max_depth: 16
+        modele.n_estimators: 200
+        modele.random_state: 23
+    outs:
+    - path: models/modele.joblib
+      hash: md5
+      md5: 528118d17420aaca8a94168e33b72065
+      size: 17072329
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: c829275dd7b4b961da1867ff57c2ee96
+      size: 55575
+    - path: models/modele.joblib
+      hash: md5
+      md5: 528118d17420aaca8a94168e33b72065
+      size: 17072329
+    - path: src/evaluer.py
+      hash: md5
+      md5: 3e71cc6ccc2463c88a6738c8e5c7164d
+      size: 1699
+    params:
+      params.yaml:
+        evaluation.enforce_gate: false
+        evaluation.seuil_f1: 0.65
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 1bfb056c845b0a1036ff4f7e5c97dad7
+      size: 178

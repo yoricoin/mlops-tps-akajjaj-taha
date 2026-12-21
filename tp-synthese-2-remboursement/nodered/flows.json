@@ -1,0 +1,210 @@
+[
+    {
+        "id": "tab-monitoring-remboursement",
+        "type": "tab",
+        "label": "Monitoring API Remboursement (Port 8000)",
+        "disabled": false,
+        "info": "Surveillance temps réel de l'API FastAPI remboursement-rf@production (TP Synthèse 2 - G=23)"
+    },
+    {
+        "id": "inject-health",
+        "type": "inject",
+        "z": "tab-monitoring-remboursement",
+        "name": "Ping toutes les 60s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "healthcheck",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "http-health"
+            ]
+        ]
+    },
+    {
+        "id": "http-health",
+        "type": "http request",
+        "z": "tab-monitoring-remboursement",
+        "name": "GET /health (port 8000)",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/health",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 380,
+        "y": 100,
+        "wires": [
+            [
+                "switch-status"
+            ]
+        ]
+    },
+    {
+        "id": "switch-status",
+        "type": "switch",
+        "z": "tab-monitoring-remboursement",
+        "name": "Statut HTTP 200 ?",
+        "property": "statusCode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "200",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 610,
+        "y": 100,
+        "wires": [
+            [
+                "debug-ok"
+            ],
+            [
+                "func-alerte"
+            ]
+        ]
+    },
+    {
+        "id": "debug-ok",
+        "type": "debug",
+        "z": "tab-monitoring-remboursement",
+        "name": "API Healthy",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.status",
+        "statusType": "auto",
+        "x": 830,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "func-alerte",
+        "type": "function",
+        "z": "tab-monitoring-remboursement",
+        "name": "Formater Alerte Panne",
+        "func": "msg.payload = {\n    alerte: 'CRITICAL',\n    service: 'remboursement-api:8000',\n    statusCode: msg.statusCode || 'UNREACHABLE',\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 850,
+        "y": 140,
+        "wires": [
+            [
+                "debug-alerte"
+            ]
+        ]
+    },
+    {
+        "id": "debug-alerte",
+        "type": "debug",
+        "z": "tab-monitoring-remboursement",
+        "name": "ALERTE PRODUCTION",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1070,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "inject-predict",
+        "type": "inject",
+        "z": "tab-monitoring-remboursement",
+        "name": "Test COQUELUSEDAL NOURRISSON (G=23)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "predict-test",
+        "payload": "{\"ppv\":11.4,\"ph\":7.5,\"prix_br\":11.4,\"ecart_br\":0.0,\"dosage\":0.0,\"generique\":0,\"nb_meme_dci\":5,\"injectable\":0,\"comprime\":0}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 240,
+        "wires": [
+            [
+                "http-predict"
+            ]
+        ]
+    },
+    {
+        "id": "http-predict",
+        "type": "http request",
+        "z": "tab-monitoring-remboursement",
+        "name": "POST /predict (port 8000)",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/predict",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "Content-Type",
+                "keyValue": "",
+                "valueType": "application/json",
+                "valueValue": ""
+            }
+        ],
+        "x": 470,
+        "y": 240,
+        "wires": [
+            [
+                "debug-predict"
+            ]
+        ]
+    },
+    {
+        "id": "debug-predict",
+        "type": "debug",
+        "z": "tab-monitoring-remboursement",
+        "name": "Résultat Prédiction",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.decision",
+        "statusType": "auto",
+        "x": 720,
+        "y": 240,
+        "wires": []
+    }
+]

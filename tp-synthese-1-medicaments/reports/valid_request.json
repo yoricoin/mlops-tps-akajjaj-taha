@@ -1,0 +1,39 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "ppv",
+      "ph",
+      "prix_br",
+      "taux_remboursement",
+      "dosage",
+      "dci_count",
+      "marge_ppv_ph",
+      "ecart_remboursement",
+      "ratio_ppv_ph"
+    ],
+    "data": [
+      [
+        90.0,
+        56.1,
+        90.0,
+        0.7,
+        5.0,
+        33.0,
+        33.9,
+        0.0,
+        1.5761821366024518
+      ],
+      [
+        50.5,
+        33.4,
+        50.5,
+        0.0,
+        0.5,
+        5.0,
+        17.1,
+        0.0,
+        1.4680232558139537
+      ]
+    ]
+  }
+}

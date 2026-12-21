@@ -1,0 +1,32 @@
+# Environments and virtualenv
+.venv/
+env/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# DVC local storage and cache
+.dvc/cache
+.dvc/tmp
+
+# MLflow tracking local files
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Modeles et fichiers temporaires
+models/*.joblib
+data/prepare/medicaments_complet.csv
+
+# Prefect
+.prefect/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,46 @@
+stages:
+  valider:
+    cmd: python src/valider.py data/brut/ref-des-medicaments-cnops-2014.xlsx
+    deps:
+      - data/brut/ref-des-medicaments-cnops-2014.xlsx
+      - src/valider.py
+    outs:
+      - reports/validation.json:
+          cache: false
+
+  preparer:
+    cmd: python src/preparer.py data/brut/ref-des-medicaments-cnops-2014.xlsx
+    deps:
+      - data/brut/ref-des-medicaments-cnops-2014.xlsx
+      - src/preparer.py
+    params:
+      - preparation.random_state
+      - preparation.test_size
+    outs:
+      - data/prepare/train.csv
+      - data/prepare/test.csv
+
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+      - data/prepare/train.csv
+      - src/entrainer.py
+    params:
+      - modele.n_estimators
+      - modele.max_depth
+      - modele.random_state
+    outs:
+      - models/modele.joblib
+
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+      - models/modele.joblib
+      - data/prepare/test.csv
+      - src/evaluer.py
+    params:
+      - evaluation.seuil_f1
+      - evaluation.enforce_gate
+    metrics:
+      - reports/metrics.json:
+          cache: false

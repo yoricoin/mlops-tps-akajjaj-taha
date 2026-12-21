@@ -1,0 +1,19 @@
+{
+  "status": "CONFORME",
+  "fichier": "data/brut/ref-des-medicaments-cnops-2014.xlsx",
+  "nb_lignes": 5917,
+  "nb_colonnes": 12,
+  "colonnes_validees": [
+    "PPV",
+    "PH",
+    "PRIX_BR",
+    "DOSAGE1",
+    "PRINCEPS_GENERIQUE",
+    "DCI1",
+    "FORME",
+    "TAUX_REMBOURSEMENT",
+    "CODE",
+    "NOM"
+  ],
+  "lignes_ppv_zero": 208
+}

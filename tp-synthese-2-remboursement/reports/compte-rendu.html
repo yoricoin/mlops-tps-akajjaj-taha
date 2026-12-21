@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compte-rendu TP de synthèse 2 — AKAJJAJ Taha</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #1f2937; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { color: #0b3d6e; }
+  h2 { font-size: 15pt; border-bottom: 3px solid #0b3d6e; padding-bottom: 4px; margin-top: 0; }
+  h3 { font-size: 11.5pt; margin: 16px 0 6px; color: #12558f; }
+  p { margin: 6px 0; text-align: justify; }
+  code { font-family: Consolas, monospace; background: #eef2f7; padding: 1px 4px; border-radius: 3px; font-size: 9.5pt; }
+  pre { font-family: Consolas, monospace; background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; font-size: 8.6pt; line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: #0b3d6e; color: #fff; padding: 6px 8px; text-align: left; font-weight: 600; }
+  td { padding: 5px 8px; border-bottom: 1px solid #d9e1ea; }
+  tr:nth-child(even) td { background: #f5f8fb; }
+  td.num, th.num { text-align: right; }
+  .best td { background: #fff4e0 !important; font-weight: 600; }
+  .section { page-break-before: always; }
+  figure { margin: 10px 0 14px; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 4px; }
+  figcaption { font-size: 9pt; color: #555; font-style: italic; margin-top: 4px; }
+  .two { display: flex; gap: 10px; }
+  .two figure { flex: 1; }
+  .box { border-left: 4px solid #12558f; background: #eef5fc; padding: 8px 12px; margin: 10px 0; border-radius: 0 6px 6px 0; page-break-inside: avoid; }
+  .ok { border-left-color: #1f9d55; background: #ecf8f1; }
+  .warn { border-left-color: #d97706; background: #fff7e8; }
+  .ko { border-left-color: #c53030; background: #fdeeee; }
+  .tag { display: inline-block; background: #0b3d6e; color: #fff; border-radius: 3px; padding: 0 6px; font-size: 8.5pt; font-weight: 600; margin-right: 4px; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin: 2px 0; }
+
+  /* Page de garde */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  .cover .school { font-size: 13pt; font-weight: 600; color: #0b3d6e; letter-spacing: 1px; }
+  .cover .bar { height: 6px; background: linear-gradient(90deg, #0b3d6e, #2b7bc0, #f58518); border-radius: 3px; margin: 10px 0; }
+  .cover h1 { font-size: 25pt; margin: 0 0 6px; line-height: 1.2; }
+  .cover .subtitle { font-size: 14pt; color: #12558f; margin-bottom: 20px; }
+  .cover .info { margin: 0 auto; width: 75%; text-align: left; font-size: 11pt; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 22px; }
+  .cover .info td { border: none; padding: 4px 6px; background: none !important; }
+  .cover .info td:first-child { font-weight: 600; color: #0b3d6e; width: 42%; }
+  .toc { text-align: left; }
+  .toc li { list-style: none; padding: 3px 0; border-bottom: 1px dotted #cbd5e1; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE DE GARDE ===================== -->
+<div class="cover">
+  <div>
+    <div class="school">EMSI — ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR</div>
+    <div class="bar"></div>
+  </div>
+  <div>
+    <div style="font-size:12pt;color:#555;margin-bottom:8px;">Module : <b>MLOps</b></div>
+    <h1>TP de synthèse 2<br>Projet « Remboursement »</h1>
+    <div class="subtitle">De la donnée versionnée au modèle expliqué</div>
+    <table class="info">
+      <tr><td>Étudiant</td><td>AKAJJAJ Taha</td></tr>
+      <tr><td>Classe</td><td>5IASDR4</td></tr>
+      <tr><td>Matricule</td><td>R-2023-000023</td></tr>
+      <tr><td>Graine personnelle G</td><td>23 (4 derniers chiffres : 0023)</td></tr>
+      <tr><td>Médicament personnel</td><td>COQUELUSEDAL NOURRISSON<br><span style="font-size:9.5pt;color:#555">Code 6118010020063 — rang 23 mod 1977</span></td></tr>
+      <tr><td>Dépôt</td><td><code>synthese2-2023000023/</code></td></tr>
+      <tr><td>Année universitaire</td><td>2026 – 2027</td></tr>
+    </table>
+  </div>
+  <div class="toc">
+    <b style="color:#0b3d6e">Sommaire</b>
+    <ul>
+      <li>1. Contexte, objectifs et architecture du projet</li>
+      <li>2. Phase A — Données réelles et préparation figée</li>
+      <li>3. Phase B — Versionnage DVC et pipeline reproductible</li>
+      <li>4. Phase C — MLflow, registre de modèles et service API</li>
+      <li>5. Phase D — AutoML (FLAML, H2O) et low-code (Orange)</li>
+      <li>6. Phase E — Automatisation Prefect et monitoring Node-RED</li>
+      <li>7. Phase F — Explicabilité, équité et audit</li>
+      <li>8. Bilan, limites et recommandations</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== 1. CONTEXTE ===================== -->
+<div class="section">
+<h2>1. Contexte, objectifs et architecture</h2>
+<p>L'objectif de ce TP de synthèse est de construire, de bout en bout, une chaîne MLOps complète autour d'un problème réel : prédire si une présentation de médicament du référentiel <b>CNOPS 2014</b> est <b>non remboursée</b> (<code>TAUX_REMBOURSEMENT = "0%"</code>). Le projet mobilise l'ensemble des outils vus dans les TP 1 à 8 : Git, DVC, MLflow, FastAPI, FLAML, H2O, Orange, Prefect, Node-RED, SHAP, LIME et Fairlearn.</p>
+
+<div class="box"><b>Paramètres personnels.</b> Matricule <code>R-2023-000023</code> → G = <b>23</b>. Le médicament personnel est la présentation non remboursée de rang 23 mod 1977 = 23 (indexation à partir de 0) : <b>COQUELUSEDAL NOURRISSON</b> (suppositoire, DCI <i>NIAOULI / GRINDELIA / GELSEMIUM</i>, dosage <code>10/10/5</code>, PPV 11,40 MAD, princeps). Toutes les graines aléatoires (split, modèles, AutoML, LIME) sont fixées à 23.</div>
+
+<h3>Architecture du dépôt</h3>
+<pre>synthese2-2023000023/
+├── data/brut/            ref-des-medicaments-cnops-2014.xlsx  (suivi par DVC : .dvc)
+├── data/prepare/         train.csv, test.csv                  (sorties DVC)
+├── src/  preparer.py · valider.py · entrainer.py · evaluer.py   (étapes du pipeline)
+│         mlflow_tracking.py · servir.py (API port 8000) · automls.py · explicabilite.py
+├── flows/reentrainement.py      flow Prefect « reentrainement-medicaments »
+├── orange/medicaments.ows       workflow low-code
+├── nodered/flows.json           monitoring de l'API
+├── reports/                     métriques, figures, MODEL_CARD.md
+├── params.yaml · dvc.yaml · dvc.lock · MLproject · README.md</pre>
+
+<h3>Chaîne MLOps réalisée</h3>
+<table>
+<tr><th>Étape</th><th>Outil</th><th>Résultat clé</th></tr>
+<tr><td>Versionnage code / données</td><td>Git + DVC</td><td>Tags <code>donnees-v1</code> (5 917 l.) et <code>donnees-v2</code> (5 709 l.)</td></tr>
+<tr><td>Pipeline reproductible</td><td>DVC (<code>dvc repro</code>, <code>dvc exp</code>)</td><td>4 étapes, porte qualité F1 ≥ 0,65</td></tr>
+<tr><td>Suivi d'expériences / registre</td><td>MLflow</td><td><code>remboursement-rf</code> v1 (staging), v2 (production)</td></tr>
+<tr><td>Service</td><td>FastAPI + Pydantic</td><td>Port 8000, validation stricte (422)</td></tr>
+<tr><td>AutoML / low-code</td><td>FLAML, H2O, Orange</td><td>LightGBM F1 = 0,865 ; latence ÷ 39</td></tr>
+<tr><td>Orchestration / supervision</td><td>Prefect, Node-RED</td><td>Réentraînement mensuel, alerte santé API</td></tr>
+<tr><td>Explicabilité / audit</td><td>SHAP, LIME, PDP/ICE, Fairlearn</td><td>Base + Σφ = P vérifié ; audit d'équité</td></tr>
+</table>
+</div>
+
+<!-- ===================== 2. PHASE A ===================== -->
+<div class="section">
+<h2>2. Phase A — Données réelles et préparation figée</h2>
+
+<h3>A1 — Initialisation du projet</h3>
+<p>Dépôt Git initialisé dans <code>synthese2-2023000023/</code>, avec un <code>.gitignore</code> excluant <code>.venv/</code>, <code>mlruns/</code>, le cache DVC et <code>.prefect/</code>. Le fichier brut est placé dans <code>data/brut/</code>.</p>
+
+<h3>A2 — Empreinte du fichier source</h3>
+<table>
+<tr><th>Propriété</th><th>Valeur</th></tr>
+<tr><td>Fichier</td><td><code>ref-des-medicaments-cnops-2014.xlsx</code></td></tr>
+<tr><td>Taille</td><td><b>480 176 octets</b></td></tr>
+<tr><td>Empreinte MD5</td><td><code>b061049e15097f513ae34026de907cce</code> (identique à celle calculée par DVC)</td></tr>
+</table>
+
+<h3>A3 — Dimensions et variable cible</h3>
+<table>
+<tr><th>Indicateur</th><th class="num">Valeur</th></tr>
+<tr><td>Nombre de lignes</td><td class="num">5 917</td></tr>
+<tr><td>Nombre de colonnes</td><td class="num">12</td></tr>
+<tr><td>Présentations non remboursées (classe 1)</td><td class="num">1 977</td></tr>
+<tr><td>Proportion de la classe 1</td><td class="num"><b>33,41 %</b></td></tr>
+</table>
+<p>Le jeu est modérément déséquilibré (1/3 – 2/3) : l'accuracy seule serait trompeuse, d'où le choix du <b>F1</b> de la classe 1 comme métrique de décision.</p>
+
+<h3>A4 — Analyse de la colonne DOSAGE1</h3>
+<table>
+<tr><th>Catégorie</th><th class="num">Nombre</th><th>Traitement</th></tr>
+<tr><td>Valeurs vides</td><td class="num">181</td><td>→ 0</td></tr>
+<tr><td>Valeurs non convertibles en nombre</td><td class="num">761</td><td>→ 0</td></tr>
+<tr><td>Valeurs numériques</td><td class="num">4 975</td><td>conservées</td></tr>
+</table>
+<p>Exemples non convertibles : <code>600 / 5</code>, <code>0.625 / 2</code>, <code>240 / 3.2</code>, <code>500 / 400</code>, et le dosage du médicament personnel <code>10/10/5</code>. Il s'agit d'<b>associations de principes actifs</b>. La règle « 0 si vide ou non numérique » est imposée par l'énoncé ; elle fait perdre de l'information, ce qui est discuté en partie F.</p>
+
+<h3>A5 — Analyse de DCI1 et justification de <code>nb_meme_dci</code></h3>
+<table>
+<tr><th>DCI1</th><th class="num">Présentations</th></tr>
+<tr><td>AMOXICILLINE</td><td class="num"><b>157</b></td></tr>
+<tr><td>AMOXICILLINE / ACIDE CLAVULANIQUE</td><td class="num">119</td></tr>
+<tr><td>CIPROFLOXACINE</td><td class="num">99</td></tr>
+<tr><td>FLUCONAZOLE</td><td class="num">93</td></tr>
+<tr><td>DICLOFENAC</td><td class="num">74</td></tr>
+</table>
+<p><b>Justification :</b> <code>nb_meme_dci</code> mesure la diffusion d'une molécule sur le marché. Une DCI présente sous de nombreuses présentations est en général une molécule essentielle, ancienne et génériquée, donc prise en charge. À l'inverse, une DCI rare (cas de notre médicament : 5 présentations) correspond souvent à des produits de niche ou de confort. Cette intuition est confirmée en phase F : c'est la variable la plus importante du modèle.</p>
+
+<h3>A6 — Préparation figée (9 variables) et découpage</h3>
+<table>
+<tr><th>#</th><th>Variable</th><th>Type</th><th>Définition</th></tr>
+<tr><td>1</td><td><code>ppv</code></td><td>float</td><td>PPV</td></tr>
+<tr><td>2</td><td><code>ph</code></td><td>float</td><td>PH</td></tr>
+<tr><td>3</td><td><code>prix_br</code></td><td>float</td><td>PRIX_BR</td></tr>
+<tr><td>4</td><td><code>ecart_br</code></td><td>float</td><td>PPV − PRIX_BR</td></tr>
+<tr><td>5</td><td><code>dosage</code></td><td>float</td><td>DOSAGE1 numérique, 0 si vide / non numérique</td></tr>
+<tr><td>6</td><td><code>generique</code></td><td>int</td><td>1 si PRINCEPS_GENERIQUE = "G"</td></tr>
+<tr><td>7</td><td><code>nb_meme_dci</code></td><td>int</td><td>nombre de lignes ayant la même DCI1</td></tr>
+<tr><td>8</td><td><code>injectable</code></td><td>int</td><td>1 si FORME contient "INJECT"</td></tr>
+<tr><td>9</td><td><code>comprime</code></td><td>int</td><td>1 si FORME commence par "COMPRIME"</td></tr>
+</table>
+<p>Découpage 75 / 25 stratifié sur la cible, <code>random_state = 23</code> :</p>
+<table>
+<tr><th>Jeu</th><th class="num">Lignes</th><th class="num">Classe 1</th><th class="num">Proportion</th></tr>
+<tr><td>Entraînement</td><td class="num">4 437</td><td class="num">1 482</td><td class="num">33,40 %</td></tr>
+<tr><td>Test</td><td class="num">1 480</td><td class="num">495</td><td class="num">33,45 %</td></tr>
+</table>
+<div class="box">Vecteur du médicament personnel : <code>ppv=11.4, ph=7.5, prix_br=11.4, ecart_br=0.0, dosage=0.0, generique=0, nb_meme_dci=5, injectable=0, comprime=0</code> — cible réelle = <b>1 (non remboursé)</b>.</div>
+</div>
+
+<!-- ===================== 3. PHASE B ===================== -->
+<div class="section">
+<h2>3. Phase B — Versionnage DVC et pipeline reproductible</h2>
+
+<h3>B1 – B2 — Suivi DVC et stockage distant</h3>
+<p>DVC est initialisé (<code>dvc init --subdir</code>), un stockage distant local <code>../stockage-dvc</code> est déclaré par défaut, le fichier brut est suivi par <code>dvc add</code> puis envoyé par <code>dvc push</code>. Git ne versionne que le petit fichier <code>.dvc</code> contenant l'empreinte MD5 ; le commit est tagué <b><code>donnees-v1</code></b>.</p>
+
+<h3>B3 — Version 2 des données</h3>
+<table>
+<tr><th>Version</th><th class="num">Lignes</th><th class="num">Taille</th><th>MD5</th><th>Tag Git</th></tr>
+<tr><td>v1 (brute)</td><td class="num">5 917</td><td class="num">480 176 o</td><td><code>b061049e…6cce</code></td><td><code>donnees-v1</code></td></tr>
+<tr><td>v2 (PPV &gt; 0)</td><td class="num">5 709</td><td class="num">440 352 o</td><td><code>91cc61bc…c5eb</code></td><td><code>donnees-v2</code></td></tr>
+</table>
+<p>208 lignes avec <code>PPV = 0</code> (prix manquants, non exploitables) ont été retirées. Un simple <code>git checkout donnees-v1 &amp;&amp; dvc checkout</code> permet de revenir à la version précédente : c'est la traçabilité exigée.</p>
+
+<h3>B4 – B5 — Pipeline <code>dvc.yaml</code> et DAG</h3>
+<pre>        +---------------------------------------------+
+        | data/brut/ref-des-medicaments-cnops-2014.xlsx.dvc |
+        +---------------------------------------------+
+                  ***                       ***
+          +---------+                 +----------+
+          | valider |                 | preparer |
+          +---------+                 +----------+
+                                    ***          ***
+                           +-----------+            *
+                           | entrainer |          **
+                           +-----------+        **
+                                     ***     ***
+                                    +---------+
+                                    | evaluer |   → reports/metrics.json
+                                    +---------+</pre>
+<p>Les hyperparamètres (graine, taille du test, profondeur, seuil F1) sont centralisés dans <code>params.yaml</code>. <code>dvc repro</code> ne réexécute que les étapes dont une dépendance a changé (code, données ou paramètre).</p>
+
+<h3>B6 — Expériences DVC (profondeurs 8, 12, 16)</h3>
+<table>
+<tr><th>Expérience</th><th class="num">max_depth</th><th class="num">Accuracy</th><th class="num">Précision</th><th class="num">Rappel</th><th class="num">F1</th><th>Porte ≥ 0,65</th></tr>
+<tr><td><code>exp-depth-8</code></td><td class="num">8</td><td class="num">0,8047</td><td class="num">0,7877</td><td class="num">0,5697</td><td class="num">0,6612</td><td>Acceptée (de justesse)</td></tr>
+<tr><td><code>exp-depth-12</code> (référence)</td><td class="num">12</td><td class="num">0,8378</td><td class="num">0,8043</td><td class="num">0,6808</td><td class="num">0,7374</td><td>Acceptée</td></tr>
+<tr class="best"><td><code>exp-depth-16</code></td><td class="num">16</td><td class="num">0,8689</td><td class="num">0,8428</td><td class="num">0,7475</td><td class="num">0,7923</td><td>Acceptée</td></tr>
+</table>
+<p>Augmenter la profondeur améliore surtout le <b>rappel</b> : les arbres plus profonds captent des combinaisons rares de caractéristiques propres aux produits non remboursés. La profondeur 12 reste la référence imposée par l'énoncé.</p>
+
+<h3>B7 — Validation des données</h3>
+<div class="box ko">Fichier de test sans la colonne <code>PPV</code> → <code>src/valider.py</code> s'arrête immédiatement :<br><code>ValueError: ERREUR VALIDATION: Colonne(s) obligatoire(s) manquante(s): ['PPV']</code><br>Le pipeline est stoppé avant l'entraînement : aucune donnée corrompue ne peut produire de modèle.</div>
+
+<h3>B8 — Porte qualité : rejet d'un modèle trop faible</h3>
+<div class="box ko">Avec <code>max_depth = 2</code> : Accuracy 0,7358, Rappel 0,2626, <b>F1 = 0,3994 &lt; 0,65</b> → <code>approuve = false</code>, le modèle n'est pas enregistré.</div>
+</div>
+
+<!-- ===================== 4. PHASE C ===================== -->
+<div class="section">
+<h2>4. Phase C — MLflow, registre de modèles et service</h2>
+
+<h3>C1 — Suivi des expériences (<code>medicaments-2023000023</code>)</h3>
+<table>
+<tr><th>Run MLflow</th><th>Données</th><th class="num">Accuracy</th><th class="num">Précision</th><th class="num">Rappel</th><th class="num">F1</th></tr>
+<tr><td>LogisticRegression (baseline)</td><td>v1</td><td class="num">0,7473</td><td class="num">0,6885</td><td class="num">0,4465</td><td class="num">0,5417</td></tr>
+<tr><td>RandomForest prof. 8</td><td>v1</td><td class="num">0,8047</td><td class="num">0,7877</td><td class="num">0,5697</td><td class="num">0,6612</td></tr>
+<tr><td>RandomForest prof. 12</td><td>v1</td><td class="num">0,8378</td><td class="num">0,8043</td><td class="num">0,6808</td><td class="num">0,7374</td></tr>
+<tr><td>RandomForest prof. 16</td><td>v1</td><td class="num">0,8689</td><td class="num">0,8428</td><td class="num">0,7475</td><td class="num">0,7923</td></tr>
+<tr><td>RandomForest prof. 12</td><td>v2</td><td class="num">0,8340</td><td class="num">0,8028</td><td class="num">0,6352</td><td class="num">0,7092</td></tr>
+</table>
+<p>Chaque run enregistre ses paramètres, ses métriques, sa matrice de confusion (artefact) et le modèle sérialisé.</p>
+<div class="two">
+<figure><img src="figures/cm_rf_depth_12.png"><figcaption>Matrice de confusion — RF prof. 12 (v1)</figcaption></figure>
+<figure><img src="figures/cm_logreg.png"><figcaption>Matrice de confusion — Régression logistique</figcaption></figure>
+</div>
+
+<h3>C2 — Registre et alias</h3>
+<table>
+<tr><th>Modèle</th><th>Version</th><th>Origine</th><th class="num">F1</th><th>Alias</th></tr>
+<tr><td rowspan="2"><code>remboursement-rf</code></td><td>v1</td><td>RF prof. 12, données v1</td><td class="num">0,7374</td><td><span class="tag">staging</span></td></tr>
+<tr><td>v2</td><td>RF prof. 12, données v2</td><td class="num">0,7092</td><td><span class="tag">production</span></td></tr>
+</table>
+<p>Le F1 de v2 est légèrement inférieur, mais il est mesuré sur un jeu de test différent (sans les lignes à PPV nul, qui étaient « faciles » à classer). La v2 est promue car elle est entraînée sur des données propres, ce qui la rend plus fiable sur des prix réels.</p>
+
+<h3>C3 — Prédiction sur le médicament personnel</h3>
+<div class="box ok">Chargement de <code>models:/remboursement-rf@production</code> → probabilité de non-remboursement = <b>0,990 (99 %)</b>, classe prédite 1 → <b>conforme</b> à la réalité CNOPS (taux 0 %).</div>
+
+<h3>C4 — Retour arrière (rollback)</h3>
+<p>L'alias <code>production</code> est déplacé de v2 vers v1, sans modifier le code ni redéployer : le service recharge <code>@production</code> et obtient P = 0,974 (v1). L'alias est ensuite remis sur v2. Le rollback est donc une opération de registre, instantanée et traçable.</p>
+
+<h3>C5 – C7 — Service FastAPI (port 8000)</h3>
+<table>
+<tr><th>Requête</th><th>Code</th><th>Réponse</th></tr>
+<tr><td><code>GET /health</code></td><td>200</td><td><code>status: healthy</code>, modèle v2 chargé</td></tr>
+<tr><td><code>GET /model-info</code></td><td>200</td><td>nom, alias, version, liste ordonnée des 9 variables</td></tr>
+<tr><td><code>POST /predict</code> (médicament personnel)</td><td>200</td><td><code>prediction: 1, decision: "NON REMBOURSE", probabilite: 0.99</code></td></tr>
+<tr><td><code>POST /predict</code> sans <code>dosage</code></td><td>422</td><td><code>Field required</code> sur <code>body.dosage</code></td></tr>
+<tr><td><code>POST /predict</code> avec <code>dosage="texte_invalide"</code></td><td>422</td><td><code>Input should be a valid number</code></td></tr>
+</table>
+<p>Le schéma Pydantic (mode strict, champs supplémentaires interdits, bornes <code>ge/le</code>) rejette les entrées invalides <b>avant</b> qu'elles n'atteignent le modèle, contrairement à une API Flask naïve qui renverrait une erreur 500.</p>
+
+<h3>C8 — Projet MLflow</h3>
+<p>Le fichier <code>MLproject</code> déclare le point d'entrée <code>main</code> et ses paramètres ; <code>mlflow run . --env-manager=local</code> s'exécute avec succès et crée un nouveau run.</p>
+</div>
+
+<!-- ===================== 5. PHASE D ===================== -->
+<div class="section">
+<h2>5. Phase D — AutoML et low-code</h2>
+
+<h3>D1 – D3 — FLAML et H2O face à la référence</h3>
+<table>
+<tr><th>Approche</th><th>Meilleur algorithme</th><th class="num">Accuracy</th><th class="num">Précision</th><th class="num">Rappel</th><th class="num">F1</th><th class="num">Taille</th></tr>
+<tr><td>RF référence (prof. 12)</td><td>RandomForest</td><td class="num">0,8378</td><td class="num">0,8043</td><td class="num">0,6808</td><td class="num">0,7374</td><td class="num">10,1 Mo</td></tr>
+<tr><td>FLAML — 60 s</td><td>LightGBM</td><td class="num">0,9081</td><td class="num">0,8911</td><td class="num">0,8263</td><td class="num">0,8574</td><td class="num">1,2 Mo</td></tr>
+<tr class="best"><td>FLAML — 120 s</td><td>LightGBM</td><td class="num">0,9115</td><td class="num">0,8840</td><td class="num">0,8465</td><td class="num">0,8648</td><td class="num">2,2 Mo</td></tr>
+<tr><td>H2O AutoML (10 modèles, sans DL)</td><td>StackedEnsemble_AllModels</td><td class="num">0,8757</td><td class="num">0,8193</td><td class="num">0,8061</td><td class="num">0,8126</td><td class="num">—</td></tr>
+</table>
+<p><b>Classement H2O (top 5, AUC / logloss)</b> : StackedEnsemble_AllModels (0,9315 / 0,3127), StackedEnsemble_BestOfFamily (0,9291 / 0,3184), GBM_grid_1_model_2 (0,9299 / 0,3185), GBM_4 (0,9267 / 0,3231), GBM_3 (0,9247 / 0,3277). XGBoost n'est pas disponible sous Windows et a été ignoré par H2O.</p>
+<p>Doubler le budget FLAML (60 → 120 s) n'apporte que +0,007 de F1 : le gain marginal du temps de recherche diminue vite. Les deux AutoML convergent vers le <b>gradient boosting</b>, nettement supérieur au RandomForest (+0,13 de F1).</p>
+<figure><img src="figures/comparaison_f1.png" style="max-width:92%"><figcaption>Figure 1 — F1 sur le jeu de test de tous les modèles entraînés (ligne rouge : seuil 0,65)</figcaption></figure>
+
+<h3>D4 – D5 — Enregistrement et latence</h3>
+<p>Le LightGBM de FLAML (120 s) est enregistré sous <code>remboursement-automl</code> (v1, alias <span class="tag">production</span>). Latence mesurée sur 50 prédictions unitaires :</p>
+<div class="two" style="align-items:center">
+<table style="flex:1">
+<tr><th>Modèle</th><th class="num">Moyenne</th><th class="num">p95</th></tr>
+<tr><td>RandomForest</td><td class="num">74,4 ms</td><td class="num">95,3 ms</td></tr>
+<tr class="best"><td>LightGBM (FLAML)</td><td class="num">1,9 ms</td><td class="num">2,5 ms</td></tr>
+</table>
+<figure style="flex:1.2"><img src="figures/latence.png"><figcaption>Figure 2 — Latence d'inférence</figcaption></figure>
+</div>
+<p>LightGBM est <b>≈ 39 fois plus rapide</b> et 4,6 fois plus léger : il domine la référence sur la qualité, la latence et l'empreinte.</p>
+
+<h3>D6 – D7 — Workflow Orange (<code>orange/medicaments.ows</code>)</h3>
+<p>Chaîne : <i>File → Data Sampler (75 / 25 stratifié) → {Random Forest, Logistic Regression, Naive Bayes} → Test &amp; Score → Confusion Matrix</i>. Les scores ci-dessous ont été reproduits avec les algorithmes équivalents de scikit-learn sur le même découpage (G = 23) :</p>
+<table>
+<tr><th>Modèle</th><th class="num">F1 (CV 5 plis)</th><th class="num">F1 test</th><th class="num">Accuracy test</th><th>TN / FP / FN / TP</th></tr>
+<tr class="best"><td>Random Forest</td><td class="num">0,732 ± 0,018</td><td class="num">0,737</td><td class="num">0,838</td><td>903 / 82 / 158 / 337</td></tr>
+<tr><td>Logistic Regression</td><td class="num">0,545 ± 0,015</td><td class="num">0,541</td><td class="num">0,747</td><td>884 / 101 / 274 / 221</td></tr>
+<tr><td>Naive Bayes</td><td class="num">0,093 ± 0,008</td><td class="num">0,115</td><td class="num">0,676</td><td>970 / 15 / 464 / 31</td></tr>
+</table>
+<p>Naive Bayes s'effondre : ses hypothèses (indépendance, gaussiennes) sont violées par des variables fortement corrélées (<code>ppv</code>, <code>ph</code>, <code>prix_br</code>) et très asymétriques ; il prédit presque toujours « remboursé ».</p>
+</div>
+
+<!-- ===================== 6. PHASE E ===================== -->
+<div class="section">
+<h2>6. Phase E — Automatisation et supervision</h2>
+
+<h3>E1 — Flow Prefect <code>reentrainement-medicaments</code></h3>
+<pre>valider-donnees (retries=2)  →  preparer-donnees (G=23)  →  entrainer-modele
+        →  evaluer-et-porte-qualite (F1 ≥ 0,65)  →  porte-explicabilite (≤ 60 %)
+        →  promouvoir-staging (MLflow : remboursement-rf@staging)</pre>
+<table>
+<tr><th>Scénario</th><th>Résultat observé</th></tr>
+<tr><td>Nominal (<code>max_depth=12</code>)</td><td>Succès — <code>remboursement-rf</code> <b>v3</b> enregistrée et promue <span class="tag">staging</span> (F1 = 0,7092)</td></tr>
+<tr><td>Modèle faible (<code>max_depth=2</code>)</td><td>Échec contrôlé : <code>PORTE QUALITÉ ÉCHOUÉE : F1=0.3917 &lt; 0.65. Promotion bloquée.</code></td></tr>
+<tr><td>Fichier absent</td><td>2 nouvelles tentatives automatiques, puis <code>FileNotFoundError</code> — flow en état <i>Failed</i></td></tr>
+</table>
+<p>La promotion vers <i>staging</i> (et non <i>production</i>) est volontaire : la mise en production reste une décision humaine après revue.</p>
+
+<h3>E3 — Planification</h3>
+<p>Déploiement mensuel : <code>reentrainement_medicaments.serve(name="reentrainement-mensuel", cron="15 3 1 * *")</code>, soit le 1<sup>er</sup> de chaque mois à 03 h 15, heure creuse alignée sur la mise à jour du référentiel.</p>
+
+<h3>E4 — Monitoring Node-RED (<code>nodered/flows.json</code>)</h3>
+<ul>
+<li><b>Inject (60 s)</b> → <b>HTTP GET</b> <code>http://127.0.0.1:8000/health</code> → <b>Switch</b> sur <code>statusCode</code>.</li>
+<li>Code 200 → nœud <i>debug</i> « API Healthy » (statut affiché).</li>
+<li>Autre code ou API injoignable → <b>Function</b> qui construit une alerte <code>CRITICAL</code> horodatée → <i>debug</i> « ALERTE PRODUCTION ».</li>
+<li>Second flux manuel : <code>POST /predict</code> avec le vecteur de COQUELUSEDAL NOURRISSON pour un test de bout en bout.</li>
+</ul>
+</div>
+
+<!-- ===================== 7. PHASE F ===================== -->
+<div class="section">
+<h2>7. Phase F — Explicabilité, équité et audit</h2>
+<p>Les analyses portent sur le modèle de référence (RF, 200 arbres, prof. 12, G = 23, données v1, F1 = 0,7374).</p>
+
+<h3>F1 — Importance par permutation vs MDI</h3>
+<table>
+<tr><th>Variable</th><th class="num">MDI (Gini)</th><th class="num">Permutation (baisse de F1)</th></tr>
+<tr class="best"><td><code>nb_meme_dci</code></td><td class="num">0,281</td><td class="num">0,222 ± 0,015</td></tr>
+<tr><td><code>dosage</code></td><td class="num">0,165</td><td class="num">0,143 ± 0,008</td></tr>
+<tr><td><code>generique</code></td><td class="num">0,041</td><td class="num">0,058 ± 0,010</td></tr>
+<tr><td><code>injectable</code></td><td class="num">0,030</td><td class="num">0,041 ± 0,009</td></tr>
+<tr><td><code>ph</code></td><td class="num">0,133</td><td class="num">0,040 ± 0,008</td></tr>
+<tr><td><code>ecart_br</code></td><td class="num">0,074</td><td class="num">0,037 ± 0,007</td></tr>
+<tr><td><code>ppv</code></td><td class="num">0,143</td><td class="num">0,030 ± 0,011</td></tr>
+<tr><td><code>comprime</code></td><td class="num">0,021</td><td class="num">0,026 ± 0,005</td></tr>
+<tr><td><code>prix_br</code></td><td class="num">0,113</td><td class="num">0,005 ± 0,007</td></tr>
+</table>
+<figure><img src="figures/importance_permutation_vs_mdi.png" style="max-width:88%"><figcaption>Figure 3 — MDI (gauche) vs importance par permutation sur le test (droite)</figcaption></figure>
+<p><b>Interprétation :</b> le MDI surestime les variables continues à nombreux seuils (<code>ppv</code>, <code>ph</code>, <code>prix_br</code>) et ne tient pas compte de leur redondance : les trois prix sont fortement corrélés, si bien que permuter l'un d'eux ne dégrade presque pas le modèle. La permutation, mesurée sur le test, est plus fiable : <code>nb_meme_dci</code> et <code>dosage</code> portent l'essentiel de la décision.</p>
+
+<h3>F2 — Dépendance partielle (PDP) et courbes ICE</h3>
+<figure><img src="figures/pdp_ice.png" style="max-width:90%"><figcaption>Figure 4 — PDP (rouge) et ICE (bleu) pour <code>nb_meme_dci</code> et <code>ppv</code></figcaption></figure>
+<p>La probabilité de non-remboursement <b>chute nettement</b> quand <code>nb_meme_dci</code> augmente puis se stabilise : une molécule largement commercialisée est presque toujours remboursée. L'effet de <code>ppv</code> est plus faible et non monotone. La dispersion des courbes ICE montre des interactions (l'effet d'une variable dépend des autres), que la PDP moyenne masque.</p>
+
+<h3>F3 — SHAP local sur COQUELUSEDAL NOURRISSON</h3>
+<div class="two" style="align-items:flex-start">
+<figure style="flex:1.4"><img src="figures/shap_waterfall_med23.png"><figcaption>Figure 5 — SHAP waterfall du médicament personnel</figcaption></figure>
+<div style="flex:1">
+<table>
+<tr><th>Variable</th><th class="num">φ<sub>i</sub></th></tr>
+<tr><td><code>dosage</code> = 0</td><td class="num">+0,2313</td></tr>
+<tr><td><code>ppv</code> = 11,4</td><td class="num">+0,1320</td></tr>
+<tr><td><code>nb_meme_dci</code> = 5</td><td class="num">+0,1267</td></tr>
+<tr><td><code>prix_br</code> = 11,4</td><td class="num">+0,0354</td></tr>
+<tr><td><code>injectable</code> = 0</td><td class="num">+0,0322</td></tr>
+<tr><td><code>ecart_br</code> = 0</td><td class="num">+0,0285</td></tr>
+<tr><td><code>comprime</code> = 0</td><td class="num">+0,0189</td></tr>
+<tr><td><code>ph</code> = 7,5</td><td class="num">+0,0187</td></tr>
+<tr><td><code>generique</code> = 0</td><td class="num">+0,0157</td></tr>
+</table>
+</div>
+</div>
+<div class="box ok"><b>Vérification de l'additivité :</b> valeur de base E[f(x)] = 0,33444 ; Σφ<sub>i</sub> = +0,63930 ; <b>base + Σφ<sub>i</sub> = 0,97374 = P(non remboursé)</b> prédite par le modèle (écart numérique 1,2·10<sup>−15</sup>).</div>
+<p>Toutes les contributions sont positives : chaque caractéristique pousse vers le non-remboursement, le dosage composite ramené à 0, le faible prix et la rareté de la DCI dominant.</p>
+
+<h3>F4 — Explication en langage clair (destinée au responsable métier)</h3>
+<div class="box">« Le modèle estime à 97 % la probabilité que COQUELUSEDAL NOURRISSON ne soit pas remboursé, principalement parce qu'il s'agit d'une association de plantes sans dosage standard, vendue à bas prix (11,40 MAD) et dont la composition n'existe que sous 5 présentations sur le marché. Ce profil correspond à celui des produits de confort que la CNOPS ne prend généralement pas en charge. »</div>
+
+<h3>F5 — Contrefactuels</h3>
+<table>
+<tr><th>Scénario</th><th class="num">P(non remboursé)</th><th class="num">Δ</th><th>Décision</th></tr>
+<tr><td>Original (princeps, <code>generique=0</code>)</td><td class="num">0,9737</td><td class="num">—</td><td>Non remboursé</td></tr>
+<tr><td>Inversion P → G (<code>generique=1</code>)</td><td class="num">0,9787</td><td class="num">+0,0050</td><td>Non remboursé</td></tr>
+<tr class="best"><td>Réaliste : générique, comprimé, dosage 500, 40 présentations de même DCI</td><td class="num">0,0706</td><td class="num">−0,9031</td><td><b>Remboursé</b></td></tr>
+</table>
+<p>Le statut générique seul ne change rien : la décision dépend de la <b>nature du produit</b> (molécule répandue, forme et dosage standard), pas de son statut commercial. Le contrefactuel réaliste correspond à un médicament classique de type antibiotique générique.</p>
+
+<h3>F6 — Stabilité de LIME (5 graines)</h3>
+<table>
+<tr><th>Graine</th><th>1<sup>re</sup> règle</th><th>2<sup>e</sup> règle</th><th>3<sup>e</sup> règle</th></tr>
+<tr><td>23</td><td><code>ecart_br ≤ 0</code> (+0,358)</td><td><code>ppv ≤ 30,10</code> (+0,080)</td><td><code>injectable ≤ 0</code> (+0,054)</td></tr>
+<tr><td>24</td><td><code>ecart_br ≤ 0</code> (+0,362)</td><td><code>ppv ≤ 30,10</code> (+0,093)</td><td><code>injectable ≤ 0</code> (+0,052)</td></tr>
+<tr><td>25</td><td><code>ecart_br ≤ 0</code> (+0,360)</td><td><code>ppv ≤ 30,10</code> (+0,080)</td><td><code>injectable ≤ 0</code> (+0,052)</td></tr>
+<tr><td>26</td><td><code>ecart_br ≤ 0</code> (+0,358)</td><td><code>ppv ≤ 30,10</code> (+0,084)</td><td><code>injectable ≤ 0</code> (+0,050)</td></tr>
+<tr><td>27</td><td><code>ecart_br ≤ 0</code> (+0,361)</td><td><code>ppv ≤ 30,10</code> (+0,086)</td><td><code>injectable ≤ 0</code> (+0,053)</td></tr>
+</table>
+<p>Le top 3 est identique sur les 5 graines et les poids varient de moins de 0,015 : l'explication LIME est <b>stable</b>. En revanche elle <b>diffère de SHAP</b> (qui place <code>dosage</code> en tête) : LIME discrétise les variables et ajuste un modèle linéaire local, ce qui fait ressortir le seuil <code>ecart_br ≤ 0</code>. Il faut donc croiser les méthodes avant de conclure.</p>
+</div>
+
+<div class="section">
+<h3>F7 — Audit d'équité (Fairlearn, attribut <code>generique</code>)</h3>
+<table>
+<tr><th>Groupe</th><th class="num">Accuracy</th><th class="num">F1</th><th class="num">Taux de sélection</th><th class="num">FPR</th><th class="num">FNR</th></tr>
+<tr><td>Princeps (0)</td><td class="num">0,820</td><td class="num">0,795</td><td class="num">43,3 %</td><td class="num">15,0 %</td><td class="num">21,8 %</td></tr>
+<tr><td>Générique (1)</td><td class="num">0,857</td><td class="num">0,588</td><td class="num">13,0 %</td><td class="num">3,5 %</td><td class="num">53,1 %</td></tr>
+</table>
+<div class="two" style="align-items:center">
+<figure style="flex:1.2"><img src="figures/fairlearn_generique.png"><figcaption>Figure 6 — Taux par groupe</figcaption></figure>
+<div style="flex:1">
+<p><b>Écart de parité démographique : 0,303</b><br><b>Écart d'égalité des chances (equalized odds) : 0,313</b></p>
+<p>L'écart de taux de sélection reflète en partie la réalité du référentiel (les génériques sont plus souvent remboursés). Mais le <b>FNR de 53 %</b> chez les génériques signifie que plus de la moitié des génériques réellement non remboursés sont manqués : le modèle est nettement moins fiable sur ce groupe.</p>
+</div>
+</div>
+
+<h3>F8 — Test de fuite de données</h3>
+<table>
+<tr><th>Configuration</th><th class="num">Accuracy</th><th class="num">F1</th></tr>
+<tr><td>9 variables</td><td class="num">0,8378</td><td class="num">0,7374</td></tr>
+<tr><td>Sans <code>prix_br</code> ni <code>ecart_br</code></td><td class="num">0,8392</td><td class="num">0,7338</td></tr>
+</table>
+<p>ΔF1 = −0,004 seulement : le prix de base de remboursement, qui pourrait être soupçonné d'encoder la décision de la CNOPS, n'est <b>pas une fuite</b>. L'information est portée par la molécule, le dosage et la forme.</p>
+
+<h3>F9 — Modèles substituts transparents</h3>
+<table>
+<tr><th>Substitut</th><th class="num">F1 test</th><th class="num">Fidélité au RF</th></tr>
+<tr><td>Régression logistique</td><td class="num">0,541</td><td class="num">81,7 %</td></tr>
+<tr><td>Arbre de décision (prof. 2)</td><td class="num">0,608</td><td class="num">69,8 %</td></tr>
+</table>
+<pre>|--- nb_meme_dci &lt;= 14.5
+|   |--- ecart_br &lt;= 0.30  →  classe 1 (NON REMBOURSÉ)
+|   |--- ecart_br &gt;  0.30  →  classe 0
+|--- nb_meme_dci &gt;  14.5   →  classe 0 (REMBOURSÉ)</pre>
+<p>L'arbre de profondeur 2 résume le modèle en une règle lisible : <i>« DCI rare et prix égal au prix de base ⇒ non remboursé »</i>. Il est compréhensible mais trop simple (F1 &lt; 0,65) pour remplacer le modèle ; il sert d'outil de communication.</p>
+
+<h3>F10 — Comparaison avec Orange</h3>
+<p>Le workflow Orange peut être complété par les widgets <i>Explain Model</i> / <i>Explain Prediction</i> (add-on Explain) branchés sur le Random Forest. Le classement attendu est cohérent avec celui obtenu en Python (<code>nb_meme_dci</code> et <code>dosage</code> en tête), les deux reposant sur des valeurs de Shapley.</p>
+
+<h3>F11 – F12 — Fiche modèle</h3>
+<p>Une <i>Model Card</i> complète est fournie dans <code>reports/MODEL_CARD.md</code> : usage prévu et hors périmètre, données et versions, performances par modèle, explicabilité, équité, limites et recommandations.</p>
+
+<h3>F13 — Porte qualité d'explicabilité</h3>
+<div class="box ko">Une tâche Prefect <code>porte-explicabilite</code> rejette tout modèle dont une seule variable concentre plus de <b>60 %</b> de l'importance. Test avec une colonne de fuite simulée <code>decision_cnops</code> (copie de la cible) : elle capte <b>83,6 %</b> de l'importance → modèle <b>rejeté automatiquement</b>. Sur le modèle réel, la variable dominante (<code>nb_meme_dci</code>) ne dépasse pas 28 % → porte franchie.</div>
+</div>
+
+<!-- ===================== 8. BILAN ===================== -->
+<div class="section">
+<h2>8. Bilan, limites et recommandations</h2>
+
+<h3>Synthèse des résultats</h3>
+<table>
+<tr><th>Critère</th><th>Résultat</th></tr>
+<tr><td>Reproductibilité</td><td>Données, code et paramètres versionnés (Git + DVC, tags v1 / v2) ; pipeline relançable par <code>dvc repro</code></td></tr>
+<tr><td>Qualité</td><td>Référence F1 = 0,737 ; meilleur modèle (LightGBM FLAML) F1 = 0,865</td></tr>
+<tr><td>Gouvernance</td><td>Registre MLflow avec alias staging / production, rollback instantané</td></tr>
+<tr><td>Robustesse</td><td>Validation des données, porte qualité F1, porte explicabilité, validation Pydantic</td></tr>
+<tr><td>Automatisation</td><td>Réentraînement Prefect mensuel, supervision Node-RED</td></tr>
+<tr><td>Médicament personnel</td><td>Prédit non remboursé à 99 % (production) — conforme à la réalité</td></tr>
+</table>
+
+<h3>Limites</h3>
+<ul>
+<li><b>Données de 2014</b> : le référentiel a évolué ; le modèle doit être réentraîné sur les versions récentes.</li>
+<li><b>Dosages composites ramenés à 0</b> (761 cas) : la variable <code>dosage</code> encode surtout « association ou non », ce qui explique son poids élevé dans SHAP.</li>
+<li><b>Équité</b> : FNR de 53 % sur les génériques ; une calibration ou un seuil par groupe serait à étudier.</li>
+<li><b>Environnement Windows</b> : XGBoost indisponible dans H2O ; sérialisation <code>cloudpickle</code> utilisée dans MLflow (le format <i>skops</i> refuse les arbres scikit-learn non approuvés).</li>
+</ul>
+
+<h3>Recommandations</h3>
+<ol style="margin-left:18px">
+<li>Promouvoir <code>remboursement-automl</code> (LightGBM) en production après validation métier : +0,13 de F1 et latence divisée par 39.</li>
+<li>Remplacer la règle « dosage = 0 » par une extraction du premier dosage et un indicateur « association ».</li>
+<li>Ajouter à Node-RED une surveillance de dérive (distribution des prédictions, taux de non-remboursement).</li>
+<li>Suivre les métriques d'équité à chaque réentraînement dans le flow Prefect.</li>
+</ol>
+
+<div class="box" style="margin-top:22px"><b>Livrables :</b> dépôt <code>synthese2-2023000023/</code> (historique Git de 10 commits, de la phase A à la phase F), fichiers <code>dvc.yaml</code>, <code>params.yaml</code>, <code>MLproject</code>, <code>flows/reentrainement.py</code>, <code>orange/medicaments.ows</code>, <code>nodered/flows.json</code>, <code>reports/MODEL_CARD.md</code>, figures et présent compte-rendu.</div>
+<p style="text-align:right;margin-top:30px;color:#555">AKAJJAJ Taha — 5IASDR4 — MLOps</p>
+</div>
+
+</body>
+</html>

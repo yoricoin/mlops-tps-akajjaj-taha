@@ -1,0 +1,9 @@
+name: medicaments-2023000023
+
+entry_points:
+  main:
+    parameters:
+      n_estimators: {type: int, default: 200}
+      max_depth: {type: int, default: 12}
+      random_state: {type: int, default: 23}
+    command: "python src/entrainer.py"

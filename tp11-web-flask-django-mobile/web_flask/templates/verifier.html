@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Controle de fraude - {{ version_label or 'Flask' }}</title>
+<style>
+  body{font-family:Calibri,Arial,sans-serif;background:#F2F5FB;color:#22304F;margin:0}
+  header{background:#1B2A5B;color:#fff;padding:14px 28px;font-size:20px;font-weight:bold}
+  header small{color:#7FE3CD;font-weight:normal;margin-left:10px}
+  main{max-width:520px;margin:24px auto;background:#fff;border:1px solid #E2E7F2;padding:22px 28px}
+  label{display:block;margin-top:12px;font-weight:bold}
+  input,select{width:100%;padding:7px;font-size:16px;margin-top:4px;box-sizing:border-box}
+  .actions{display:flex;gap:10px;margin-top:18px}
+  button{background:#00B396;color:#fff;border:0;padding:10px 22px;font-size:16px;cursor:pointer}
+  button.sim{background:#1B2A5B}
+  .ok{background:#D6F1EA;color:#0B4F47;padding:12px;margin-top:16px}
+  .alerte{background:#FDF1F0;color:#B03E38;padding:12px;margin-top:16px}
+</style></head>
+<body><header>Controle de fraude <small>{{ version_label or 'application web Flask' }}</small></header>
+<main>
+  <form method="post">
+    <label>Montant (MAD)<input name="montant" value="{{ valeurs.montant or 1800 }}"></label>
+    <label>Anciennete du compte (mois)
+      <input name="anciennete" value="{{ valeurs.anciennete or 30 }}"></label>
+    <label>Operations sur 24 h<input name="freq_24h" value="{{ valeurs.freq_24h or 4 }}"></label>
+    <label>Operation de nuit
+      <select name="nuit">
+        <option value="1" {% if valeurs.nuit == '1' or not valeurs.nuit %}selected{% endif %}>oui</option>
+        <option value="0" {% if valeurs.nuit == '0' %}selected{% endif %}>non</option>
+      </select></label>
+    <div class="actions">
+      <button type="submit">Verifier</button>
+      <button type="button" class="sim" onclick="simuler()">Simuler</button>
+    </div>
+  </form>
+  {% if erreur %}<div class="alerte">{{ erreur }}</div>{% endif %}
+  {% if resultat %}
+    <div class="{{ 'alerte' if resultat.fraude else 'ok' }}">
+      {{ 'Fraude probable' if resultat.fraude else 'Transaction normale' }} :
+      probabilite {{ resultat.probabilite }}</div>
+  {% endif %}
+</main>
+<script>
+function simuler() {
+  const risque = Math.random() < 0.5;
+  document.querySelector('[name=montant]').value = risque ? Math.floor(1500 + Math.random()*15000) : Math.floor(50 + Math.random()*800);
+  document.querySelector('[name=anciennete]').value = risque ? Math.floor(1 + Math.random()*24) : Math.floor(24 + Math.random()*120);
+  document.querySelector('[name=freq_24h]').value = risque ? Math.floor(4 + Math.random()*15) : Math.floor(0 + Math.random()*3);
+  document.querySelector('[name=nuit]').value = risque ? '1' : (Math.random() < 0.2 ? '1' : '0');
+}
+</script>
+</body></html>

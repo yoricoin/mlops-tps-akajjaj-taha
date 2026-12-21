@@ -1,0 +1,14 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "colonne_invalide",
+      "prix_inconnu"
+    ],
+    "data": [
+      [
+        "texte_au_lieu_de_nombre",
+        -999
+      ]
+    ]
+  }
+}

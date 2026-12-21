@@ -1,0 +1,12 @@
+preparation:
+  random_state: 23
+  test_size: 0.25
+
+modele:
+  n_estimators: 200
+  max_depth: 16
+  random_state: 23
+
+evaluation:
+  seuil_f1: 0.65
+  enforce_gate: false

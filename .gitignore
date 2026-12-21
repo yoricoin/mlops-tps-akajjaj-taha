@@ -1,0 +1,37 @@
+# Environnements virtuels & Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets, certificats et bases locales
+.env
+*.key
+*.pem
+certs/
+db.sqlite3
+mlflow.db
+*.db-shm
+*.db-wal
+
+# MLOps caches & artefacts lourds
+mlruns/
+mlartifacts/
+.dvc/cache
+.dvc/tmp
+.prefect/
+
+# Mobile & Web (React Native / Flutter)
+node_modules/
+.expo/
+dist/
+.dart_tool/
+build/
+
+# Systeme & editeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
