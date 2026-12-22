@@ -21,6 +21,7 @@ Ce dépôt regroupe l'ensemble des travaux pratiques (TP 1 à TP 11) et des deux
 | [`tp11-web-flask-django-mobile/`](./tp11-web-flask-django-mobile) | **TP 11** — Applications Web & Mobile branchées sur l'API | FastAPI + CORS + Docker, Flask (v1/v2), Django (ORM + Admin), React Native (Expo) & Flutter |
 | [`tp-synthese-1-medicaments/`](./tp-synthese-1-medicaments) | **TP Synthèse 1** — Projet Médicaments (CNOPS) | Pipeline complet, MLflow, rapport LaTeX / PDF (`AKAJJAJ_TAHAmlopssynthese.pdf`) |
 | [`tp-synthese-2-remboursement/`](./tp-synthese-2-remboursement) | **TP Synthèse 2** — Projet « Remboursement » (de la donnée versionnée au modèle expliqué) | DVC (`donnees-v1`/`v2`), MLflow Registry, FLAML & H2O, Prefect, Node-RED, SHAP/LIME/Fairlearn, Model Card & `compte-rendu.pdf` |
+| [`projet-fellah360-hydrotwin/`](./projet-fellah360-hydrotwin) | **Projet Final MLOps** — Fellah360 HydroTwin | Projet complet (cloné depuis `AlaeLahbichi/Fellah360_HydroTwin`) + présentation `Fellah360_HydroTwin.pptx` |
 
 ---
 
